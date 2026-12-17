@@ -1,316 +1,2864 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nguyen Thanh Tung — Rider Armor</title>
-<meta name="description" content="Hover or drag to reveal Nguyen Thanh Tung beneath the rider armor.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="armor_clean.webp">
-<link rel="preload" as="image" href="human_clean.webp">
-<style>
-  html, body { height: 100%; background: #f3f3ef; color: #121316; margin: 0; padding: 0; }
-  :root {
-    --bg: #f3f3ef;
-    --bg-2: #e8e7e1;
-    --ink: #121316;
-    --muted: #66686e;
-    --ghost: #d3d2cc;
-    --accent: #ff5a1f;
-    --accent-hover: #e54b12;
-    --accent-ink: #ffffff;
-    --gutter: clamp(16px, 2.4vw, 32px);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nguyen Thanh Tung — Beneath The Armor</title>
+  <meta name="description"
+    content="Hover or drag to unmask Nguyen Thanh Tung beneath the rider armor, then scroll to explore full-stack engineering, live web apps, 3D builds, and tooling.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="preload" as="image" href="armor_clean.webp">
+  <link rel="preload" as="image" href="human_clean.webp">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121316'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff5a1f'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f3f3ef;
+      --bg-2: #e8e7e1;
+      --surface: #fbfbf8;
+      --surface-2: #ecebe4;
+      --ink: #121316;
+      --muted: #66686e;
+      --dim: #8b8d94;
+      --ghost: #d3d2cc;
+      --line: rgba(18, 19, 22, 0.10);
+      --line-strong: rgba(18, 19, 22, 0.22);
+      --accent: #ff5a1f;
+      --accent-hover: #e54b12;
+      --accent-soft: rgba(255, 90, 31, 0.10);
+      --accent-line: rgba(255, 90, 31, 0.34);
+      --accent-ink: #ffffff;
+      --live: #15803d;
+      --live-dot: #22c55e;
+      --live-soft: rgba(34, 197, 94, 0.11);
+      --live-line: rgba(21, 128, 61, 0.26);
+      --cockpit: #141519;
+      --gutter: clamp(16px, 2.4vw, 32px);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+      --font-display: "Archivo", "Inter Tight", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
 
-  /* ---------- Nav ---------- */
-  .nav {
-    position: fixed; inset: 0 0 auto 0; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: var(--gutter);
-  }
-  .brand {
-    display: flex; align-items: center; gap: 10px;
-    text-decoration: none; color: var(--ink);
-    font-weight: 500; font-size: 15px; letter-spacing: -0.01em;
-  }
-  .brand-mark {
-    width: 34px; height: 34px; border-radius: 9px; background: var(--accent);
-    display: grid; place-items: center; color: #fff;
-  }
-  .brand-mark svg { width: 18px; height: 18px; }
-  .links { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
-  .links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
-  .links a:hover { color: var(--ink); }
-  .links .cta {
-    background: var(--accent); color: var(--accent-ink); font-weight: 500;
-    padding: 10px 18px; border-radius: 10px; display: inline-flex; gap: 6px; align-items: center;
-    transition: transform .2s, background .2s;
-  }
-  .links .cta:hover { color: #fff; background: var(--accent-hover); transform: translateY(-1px); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative; height: 100vh; height: 100svh; min-height: 560px;
-    overflow: hidden;
-    background:
-      radial-gradient(60% 55% at 50% 45%, #ffffff 0%, rgba(255,255,255,0) 70%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
-    touch-action: pan-y;
-    cursor: none;
-  }
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-  .marquees {
-    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%);
-    z-index: 1; pointer-events: none; user-select: none;
-    display: flex; flex-direction: column; gap: clamp(4px, 1.2vw, 18px);
-  }
-  .row { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
-  .row span {
-    font-size: clamp(54px, 9.6vw, 168px);
-    line-height: 1; letter-spacing: -0.035em; text-transform: uppercase;
-    padding-right: 0.35em;
-  }
-  .row.ghost span { color: var(--ghost); font-weight: 400; }
-  .row.solid span { color: var(--ink); font-weight: 500; }
-  .row.ghost { animation: slideL 38s linear infinite; }
-  .row.solid { animation: slideR 32s linear infinite; }
-  @keyframes slideL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @keyframes slideR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
 
-  .figure {
-    position: absolute; left: 50%; bottom: 0; z-index: 2;
-    height: min(94svh, 133vw); aspect-ratio: 3 / 4;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-  .figure img, .figure canvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center bottom; display: block;
-  }
-  .figure img { opacity: 0; }
-  .figure canvas { opacity: 0; transition: opacity .8s ease; }
-  .figure canvas.ready { opacity: 1; }
+    ::selection {
+      background: rgba(255, 90, 31, 0.2);
+      color: var(--ink);
+    }
 
-  /* custom cursor */
-  .cursor {
-    position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none;
-    width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
-    background: var(--accent);
-    opacity: 0; transition: opacity .25s, width .2s, height .2s;
-  }
-  .hero:hover ~ .cursor, .cursor.on { opacity: 1; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  .hint {
-    position: absolute; left: var(--gutter); bottom: var(--gutter); z-index: 3;
-    font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px;
-  }
-  .hint i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  .tag {
-    position: absolute; right: var(--gutter); bottom: var(--gutter); z-index: 3;
-    font-size: 12px; color: var(--ink); background: rgba(255,255,255,.72);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    padding: 8px 12px; border-radius: 999px;
-  }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
 
-  @media (max-width: 720px) {
-    .links a:not(.cta) { display: none; }
-    .links .cta { padding: 9px 14px; font-size: 13px; }
-    .brand { font-size: 14px; }
-    .brand-mark { width: 30px; height: 30px; border-radius: 8px; }
-    .hero { cursor: auto; }
-    .marquees { transform: translateY(-62%); }
-    .figure { height: auto; width: min(160vw, 64svh); }
-    .tag { display: none; }
-    .hint { left: 50%; transform: translateX(-50%); bottom: 18px; background: rgba(255,255,255,.78); padding: 8px 12px; border-radius: 999px; color: var(--ink); white-space: nowrap; }
-  }
-  @media (hover: none) { .cursor { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .row { animation-duration: 120s; } }
-</style>
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+    }
+
+    /* Subtle paper grain & architectural hairlines */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.032;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .guides {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      max-width: 1360px;
+      margin: 0 auto;
+      border-left: 1px solid rgba(18, 19, 22, 0.045);
+      border-right: 1px solid rgba(18, 19, 22, 0.045);
+    }
+
+    @media (max-width: 900px) {
+      .guides {
+        display: none;
+      }
+    }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: clamp(14px, 2vw, 24px) var(--gutter);
+      transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav.is-scrolled {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      background: rgba(243, 243, 239, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-clock {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.5vw, 22px);
+    }
+
+    .links a:not(.cta) {
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s, background .2s;
+      white-space: nowrap;
+    }
+
+    .links a:not(.cta):hover {
+      color: var(--ink);
+      background: rgba(18, 19, 22, 0.055);
+    }
+
+    .links .cta {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 500;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      transition: transform .2s, background .2s;
+      white-space: nowrap;
+    }
+
+    .links .cta:hover {
+      color: #fff;
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      place-items: center;
+      color: var(--ink);
+    }
+
+    @media (max-width: 780px) {
+
+      .links a:not(.cta) {
+        display: none;
+      }
+
+      .links .cta {
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+
+      .mobile-menu-btn {
+        display: grid;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+    }
+
+    /* Mobile drawer */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(243, 243, 239, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 24px max(32px, env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-expo);
+    }
+
+    .drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-links a {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      padding: 10px 0;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .drawer-links span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 580px;
+      overflow: hidden;
+      background:
+        radial-gradient(60% 55% at 50% 45%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      touch-action: pan-y;
+      cursor: none;
+    }
+
+    .hero.is-over-ui {
+      cursor: auto;
+    }
+
+    .marquees {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-58%);
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 1.2vw, 18px);
+    }
+
+    .row {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .row span {
+      font-size: clamp(54px, 9.6vw, 168px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      padding-right: 0.35em;
+    }
+
+    .row.ghost span {
+      color: var(--ghost);
+      font-weight: 400;
+    }
+
+    .row.solid span {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .row.ghost {
+      animation: slideL 38s linear infinite;
+    }
+
+    .row.solid {
+      animation: slideR 32s linear infinite;
+    }
+
+    @keyframes slideL {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes slideR {
+      from {
+        transform: translateX(-50%);
+      }
+
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    .figure {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      z-index: 2;
+      height: min(94svh, 133vw);
+      aspect-ratio: 3 / 4;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .figure img,
+    .figure canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+
+    .figure img {
+      opacity: 0;
+    }
+
+    .figure canvas {
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+
+    .figure canvas.ready {
+      opacity: 1;
+    }
+
+    /* custom cursor */
+    .cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 50;
+      pointer-events: none;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity .2s, transform .04s linear;
+    }
+
+    .cursor.on {
+      opacity: 1;
+    }
+
+    .hint {
+      position: absolute;
+      left: var(--gutter);
+      bottom: var(--gutter);
+      z-index: 4;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 19, 22, 0.08);
+    }
+
+    .hint i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      flex: none;
+    }
+
+    .hero-controls {
+      position: absolute;
+      right: var(--gutter);
+      bottom: var(--gutter);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(18, 19, 22, 0.12);
+      padding: 8px 13px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .hero-pill:hover {
+      background: #ffffff;
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .hero-pill.is-unmasked {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: background 0.2s ease;
+    }
+
+    .hero-pill.is-unmasked .hero-pill-dot {
+      background: var(--live-dot);
+    }
+
+    .hero-scroll-pill {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .hero-scroll-pill:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        cursor: auto;
+      }
+
+      .marquees {
+        transform: translateY(-64%);
+      }
+
+      .figure {
+        height: auto;
+        width: min(160vw, 62svh);
+      }
+
+      .hint {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 62px;
+        color: var(--ink);
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 7px 12px;
+      }
+
+      .hero-controls {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: 16px;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        justify-content: center;
+      }
+
+      .hero-pill {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+    }
+
+    @media (hover: none) {
+      .cursor {
+        display: none;
+      }
+    }
+
+    /* ---------- Identity & Telemetry Strip ---------- */
+    .rider-strip {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .rider-strip-top {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: clamp(20px, 4vw, 48px);
+      align-items: center;
+      padding: clamp(28px, 4vw, 46px) 0;
+    }
+
+    .rider-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live-dot);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+      flex: none;
+    }
+
+    .rider-lead {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.7vw, 34px);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .rider-sub {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .rider-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .rider-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 11px 5px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .rider-chip:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .rider-chip svg {
+      width: 14px;
+      height: 14px;
+      flex: none;
+    }
+
+    @media (max-width: 900px) {
+      .rider-strip-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- Sections ---------- */
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: clamp(64px, 9vw, 120px) 0;
+    }
+
+    .section--tight {
+      padding: clamp(52px, 6.5vw, 88px) 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: clamp(28px, 4vw, 48px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .eyebrow--accent {
+      color: var(--accent);
+    }
+
+    .eyebrow--accent::before {
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-variation-settings: "wdth" 104;
+      font-size: clamp(32px, 4.4vw, 58px);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      max-width: 31rem;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ---------- Section 01: Flagship Project ---------- */
+    .flagship {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.24fr 1fr;
+      box-shadow: 0 24px 60px rgba(18, 19, 22, 0.05);
+    }
+
+    .flagship-media {
+      position: relative;
+      background: var(--bg-2);
+      border-right: 1px solid var(--line);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .shot-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141519;
+      border: 1px solid var(--line);
+    }
+
+    .shot-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 0.4s ease, transform 0.65s var(--ease-expo);
+      pointer-events: none;
+    }
+
+    .shot-stage img.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .flagship:hover .shot-stage img.is-active {
+      transform: scale(1.02);
+    }
+
+    /* Interactive System X-Ray view inside TorqueX stage */
+    .xray-stage {
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255, 90, 31, 0.16), transparent 55%),
+        #131418;
+      color: #f4f4f6;
+      font-family: var(--font-mono);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      overflow-y: auto;
+    }
+
+    .xray-stage.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .xray-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #9c9ea7;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .xray-nodes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: auto 0;
+      padding: 10px 0;
+    }
+
+    .xray-node {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .xray-node--accent {
+      border-color: rgba(255, 90, 31, 0.48);
+      background: rgba(255, 90, 31, 0.09);
+    }
+
+    .xray-node-k {
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: #ff8a5e;
+      text-transform: uppercase;
+    }
+
+    .xray-node-v {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .xray-node-s {
+      font-size: 10.5px;
+      color: #a7a9b2;
+      line-height: 1.4;
+    }
+
+    .xray-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #a7a9b2;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 560px) {
+      .xray-nodes {
+        grid-template-columns: 1fr;
+      }
+
+      .shot-stage.is-xray-open {
+        aspect-ratio: auto;
+        min-height: 290px;
+      }
+
+      .shot-stage.is-xray-open .xray-stage.is-active {
+        position: relative;
+        inset: auto;
+        min-height: 290px;
+      }
+    }
+
+    .shot-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .shot-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(18, 19, 22, 0.055);
+      border: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .shot-tab {
+      min-height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .shot-tab:hover {
+      color: var(--ink);
+    }
+
+    .shot-tab.is-active {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .shot-tab--xray.is-active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .flagship-body {
+      padding: clamp(24px, 3vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .proj-kind {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .proj-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.5vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .proj-desc {
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .spec-rows {
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 94px 1fr;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .spec-k {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .spec-v {
+      color: var(--ink);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .link-btn--primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .link-btn--primary:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .link-btn--outline {
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .link-btn--outline:hover {
+      border-color: var(--ink);
+      background: rgba(18, 19, 22, 0.05);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 1020px) {
+      .flagship {
+        grid-template-columns: 1fr;
+      }
+
+      .flagship-media {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    /* ---------- Scroll-linked Manifesto Divider ---------- */
+    .manifesto-wrap {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-2);
+    }
+
+    .manifesto {
+      max-width: 960px;
+      margin: 0 auto;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.8vw, 50px);
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.032em;
+      color: var(--muted);
+    }
+
+    .manifesto .hl {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .manifesto .hl-vibe {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .manifesto .sp {
+      opacity: 0.2;
+      transition: opacity 0.08s linear;
+    }
+
+    /* ---------- Section 02: Vibe Code Lab ---------- */
+    .vibe-header-right {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 900px) {
+      .vibe-header-right {
+        align-items: flex-start;
+      }
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .filter-chip.is-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .vibe-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform 0.3s var(--ease-expo), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .vibe-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-line);
+      box-shadow: 0 18px 44px rgba(18, 19, 22, 0.07);
+    }
+
+    .vibe-card.is-hidden {
+      display: none;
+    }
+
+    .span-7 {
+      grid-column: span 7;
+    }
+
+    .span-5 {
+      grid-column: span 5;
+    }
+
+    .span-12 {
+      grid-column: span 12;
+    }
+
+    .vibe-grid.is-filtered .vibe-card {
+      grid-column: span 6;
+    }
+
+    .vibe-grid.is-filtered .vibe-card.is-solo {
+      grid-column: span 12;
+    }
+
+    @media (min-width: 961px) {
+
+      .vibe-card.span-12:has(> .vibe-visual),
+      .vibe-grid.is-filtered .vibe-card.is-solo:has(> .vibe-visual) {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        grid-template-rows: auto 1fr;
+        column-gap: 28px;
+        row-gap: 16px;
+        align-items: stretch;
+      }
+
+      .vibe-card.span-12:has(> .vibe-visual)>.vibe-card-top,
+      .vibe-grid.is-filtered .vibe-card.is-solo:has(> .vibe-visual)>.vibe-card-top {
+        grid-column: 1 / -1;
+      }
+
+      .vibe-card.span-12:has(> .vibe-visual)>.vibe-visual,
+      .vibe-grid.is-filtered .vibe-card.is-solo:has(> .vibe-visual)>.vibe-visual {
+        height: 100%;
+        min-height: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+
+      .span-7,
+      .span-5,
+      .span-12,
+      .vibe-grid.is-filtered .vibe-card,
+      .vibe-grid.is-filtered .vibe-card.is-solo {
+        grid-column: span 12;
+      }
+    }
+
+    .vibe-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vibe-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--accent-hover);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .vibe-stat-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .vibe-stat-line strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .vibe-visual {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--cockpit);
+      border: 1px solid var(--line);
+    }
+
+    .vibe-visual img,
+    .vibe-visual video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease-expo);
+    }
+
+    .vibe-visual video {
+      background: #101114;
+    }
+
+    .vibe-visual img.is-contain {
+      object-fit: contain;
+      background: #101114;
+    }
+
+    .vibe-card:hover .vibe-visual img {
+      transform: scale(1.035);
+    }
+
+    .vibe-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, rgba(18, 19, 22, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    .view-toggle-mini {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 3;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(18, 19, 22, 0.14);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .view-toggle-mini:hover,
+    .view-toggle-mini[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .view-toggle-mini svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
+    }
+
+    .vibe-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .vibe-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 2vw, 25px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .vibe-card-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .vibe-card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------- Section 03: Off Keyboard (3D Film Strip) ---------- */
+    .film-stage {
+      position: relative;
+      height: clamp(320px, 34vw, 400px);
+      perspective: 1350px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .film-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .film-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .film-frame {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(248px, 28vw, 356px);
+      margin: 0;
+      background: #16171b;
+      color: #f4f4f6;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 22px 10px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 22px 46px rgba(18, 19, 22, 0.18);
+      will-change: transform, opacity;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .film-frame::before,
+    .film-frame::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      height: 6px;
+      background-image: repeating-linear-gradient(90deg,
+          rgba(243, 243, 239, 0.24) 0 8px,
+          transparent 8px 18px);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .film-frame::before {
+      top: 8px;
+    }
+
+    .film-frame::after {
+      bottom: 8px;
+    }
+
+    .film-frame.is-center {
+      border-color: rgba(255, 90, 31, 0.55);
+      box-shadow: 0 28px 60px rgba(18, 19, 22, 0.26);
+    }
+
+    .film-shot {
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d0e11;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .film-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .film-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9c9ea7;
+    }
+
+    .film-idx {
+      color: #ff8a5e;
+      font-weight: 500;
+    }
+
+    .film-title {
+      padding: 0 2px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: #f4f4f6;
+    }
+
+    .film-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .film-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .film-ctrl-btn {
+      min-height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .film-ctrl-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .film-stage {
+        height: 330px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      }
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 44px 0 max(36px, env(safe-area-inset-bottom));
+      background: var(--bg-2);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.6vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- Reveal Choreography ---------- */
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease-quint) var(--d, 0ms), transform 0.7s var(--ease-quint) var(--d, 0ms);
+    }
+
+    .js [data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .row {
+        animation-duration: 120s;
+      }
+
+      .js [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
+
 <body>
-  <header class="nav">
-    <a class="brand" href="#">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2h-4l-2-3h-2l-2 3H6a2 2 0 0 1-2-2v-3z"/><path d="M9 11h9"/></svg>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="guides" aria-hidden="true"></div>
+
+  <!-- Fixed Header -->
+  <header class="nav" id="topbar">
+    <a class="brand" href="#hero">
+      <span class="brand-text">
+        <span class="brand-name">Nguyen Thanh Tung</span>
+        <span class="brand-clock" id="clock">Hanoi · GMT+7</span>
       </span>
-      Nguyen Thanh Tung
     </a>
+
     <nav class="links" aria-label="Primary">
-      <a href="https://torquex.stup.id.vn" target="_blank" rel="noopener noreferrer">TorqueX</a>
-      <a href="https://wheelietime.stup.id.vn" target="_blank" rel="noopener noreferrer">Wheelie 3D</a>
-      <a class="cta" href="https://github.com/tungtpat05" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="#work">Selected Work</a>
+      <a href="#vibecode">Vibe Code</a>
+      <a href="#hobbies">Off Keyboard</a>
+      <a class="cta" href="https://github.com/tungtpat05" target="_blank" rel="noopener noreferrer">GitHub <span
+          aria-hidden="true">↗</span></a>
+      <button type="button" class="mobile-menu-btn" id="openDrawer" aria-label="Open navigation menu"
+        aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M4 7h16M4 17h16" />
+        </svg>
+      </button>
     </nav>
   </header>
 
-  <section class="hero" id="hero" aria-label="Hover to reveal Nguyen Thanh Tung beneath the armor">
-    <div class="marquees" aria-hidden="true">
-      <div class="row ghost"><span>Beneath The Armor</span><span>Beneath The Armor</span><span>Beneath The Armor</span><span>Beneath The Armor</span></div>
-      <div class="row solid"><span>Nguyen Thanh Tung</span><span>Nguyen Thanh Tung</span><span>Nguyen Thanh Tung</span><span>Nguyen Thanh Tung</span></div>
+  <!-- Mobile Drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="brand-clock" style="font-size:12px">tungtpat05 · Hanoi</span>
+      <button type="button" class="mobile-menu-btn" style="display:grid" id="closeDrawer"
+        aria-label="Close navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </div>
+    <nav class="drawer-links" aria-label="Mobile navigation">
+      <a href="#hero" data-drawer-link><span>00</span>Rider Armor</a>
+      <a href="#work" data-drawer-link><span>01</span>Selected Work</a>
+      <a href="#vibecode" data-drawer-link><span>02</span>Vibe Code</a>
+      <a href="#hobbies" data-drawer-link><span>03</span>Off Keyboard</a>
+      <a href="https://github.com/tungtpat05" target="_blank" rel="noopener noreferrer"><span>↗</span>GitHub Profile</a>
+    </nav>
+    <p class="footer-note">Nguyen Thanh Tung — Full-stack engineering &amp; AI-steered live products.</p>
+  </div>
 
-    <div class="figure" id="figure">
-      <img id="front" alt="Nguyen Thanh Tung wearing white motocross helmet, orange goggles, and black riding armor" src="armor_clean.webp">
-      <canvas id="reveal" aria-hidden="true"></canvas>
+  <main>
+    <!-- Hero: Interactive Armor Unmask -->
+    <section class="hero" id="hero" aria-label="Hover to reveal Nguyen Thanh Tung beneath the armor">
+      <div class="marquees" aria-hidden="true">
+        <div class="row ghost"><span>Beneath The Armor</span><span>Beneath The Armor</span><span>Beneath The
+            Armor</span><span>Beneath The Armor</span></div>
+        <div class="row solid"><span>Nguyen Thanh Tung</span><span>Nguyen Thanh Tung</span><span>Nguyen Thanh
+            Tung</span><span>Nguyen Thanh Tung</span></div>
+      </div>
+
+      <div class="figure" id="figure">
+        <img id="front" alt="Nguyen Thanh Tung wearing white motocross helmet, orange goggles, and black riding armor"
+          src="armor_clean.webp">
+        <canvas id="reveal" aria-hidden="true"></canvas>
+      </div>
+
+      <p class="hint"><i></i><span id="hintText">Move your cursor to unmask</span></p>
+
+      <div class="hero-controls">
+        <button type="button" class="hero-pill" id="unmaskToggle" aria-pressed="false">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span id="unmaskLabel">Armor Mode</span>
+        </button>
+        <a href="#work" class="hero-pill hero-scroll-pill">
+          <span>Projects &amp; Gear</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Identity Strip -->
+    <section class="rider-strip" id="about" aria-label="Developer overview">
+      <div class="container">
+        <div class="rider-strip-top" data-reveal>
+          <div>
+            <div class="rider-kicker">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>NGUYEN THANH TUNG · FULL-STACK DEVELOPER</span>
+            </div>
+            <h1 class="rider-lead">Built with clean code and solid logic.</h1>
+          </div>
+          <div>
+            <p class="rider-sub">
+              Java &amp; Spring Boot developer experienced in REST APIs, JWT/OAuth2 auth, JSP/Servlet, SQL Server, and
+              React + TypeScript — alongside AI-steered products shipped fast. Off screen: riding &amp; photography.
+            </p>
+            <div class="rider-chips">
+              <span class="rider-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9.5 17.5c-2.5.7 1.5 2.1 5.2 1.5 1.8-.3 2.8-.9 2.3-1.4-.9-.8-4.8-.6-7.5-.1z" fill="#007396" />
+                  <path d="M7.5 14.7c-2.2.8 1.1 2.2 6.8 1.6 1.5-.2 2.4-.7 2-.1" stroke="#007396" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M8 10h6.5a2.5 2.5 0 0 1 0 5H8.5c-1.7 0-2.5-1.1-2.5-2.5S6.8 10 8 10z" stroke="#007396" stroke-width="1.7" />
+                  <path d="M14.8 11h1.2a1.8 1.8 0 0 1 0 3.6h-1.2" stroke="#007396" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M10.2 7.5c-.6-1.1.9-2 .3-3.2M13.2 7.5c-.6-1.1.9-2 .3-3.2" stroke="#EA2D2E" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                Java
+              </span>
+              <span class="rider-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5z" fill="#6DB33F" />
+                  <path d="M12 7v4.8" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                  <path d="M8.6 9.3a4.7 4.7 0 1 0 6.8 0" stroke="#fff" stroke-width="1.9" stroke-linecap="round" />
+                </svg>
+                Spring Boot
+              </span>
+              <span class="rider-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3.5" fill="#E76F00" fill-opacity="0.14" stroke="#E76F00" stroke-width="1.7" />
+                  <path d="m9.5 9.5-3 2.5 3 2.5M14.5 9.5l3 2.5-3 2.5" stroke="#E76F00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="m12.8 8.5-1.6 7" stroke="#007396" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+                JSP / Servlet
+              </span>
+              <span class="rider-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2.5 4.5 5.8v5.7c0 5 3.2 9.4 7.5 10.5 4.3-1.1 7.5-5.5 7.5-10.5V5.8L12 2.5z" fill="#6DB33F" />
+                  <path d="m9 12.2 2 2 4-4.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Spring Security
+              </span>
+              <span class="rider-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <ellipse cx="12" cy="6.2" rx="7.5" ry="3.2" fill="#CC2927" />
+                  <path d="M4.5 6.2v5.4c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2V6.2" stroke="#CC2927" stroke-width="1.8" />
+                  <path d="M4.5 11.6v5.7c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2v-5.7" stroke="#CC2927" stroke-width="1.8" />
+                </svg>
+                SQL Server
+              </span>
+              <span class="rider-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="2.1" fill="#087EA4" />
+                  <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#087EA4" stroke-width="1.6" />
+                  <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" stroke="#087EA4" stroke-width="1.6" />
+                  <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" stroke="#087EA4" stroke-width="1.6" />
+                </svg>
+                React
+              </span>
+              <span class="rider-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#3178C6" />
+                  <path d="M6.8 11.2h5.4M9.5 11.2v7.3" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                  <path d="M18.2 12.1c-.6-.7-1.4-.9-2.3-.9-1.2 0-2 .6-2 1.5 0 2 4.4 1.2 4.4 3.6 0 1.2-1 2-2.5 2-1.1 0-2-.4-2.6-1.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                TypeScript
+              </span>
+              <span class="rider-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2.5 14.3 9l6.5 2.3-6.5 2.3L12 20.1l-2.3-6.5L3.2 11.3 9.7 9 12 2.5z" fill="#ff5a1f" />
+                  <circle cx="18.5" cy="5.5" r="1.5" fill="#ff5a1f" />
+                </svg>
+                Vibe Code
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Selected Work -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">01 / Selected Work</div>
+            <h2 class="section-title" id="work-heading">Featured Engineering</h2>
+          </div>
+        </div>
+
+        <article class="flagship" data-reveal>
+          <div class="flagship-media">
+            <div class="shot-stage" id="shotStage">
+              <img class="is-active" data-shot="showroom"
+                src="https://github.com/user-attachments/assets/fff37095-359f-4f48-8850-97b965f056b8"
+                alt="TorqueX Moto flagship showroom interface" />
+              <img data-shot="live"
+                src="https://github.com/user-attachments/assets/d11e79b7-b6a4-4ec5-a48f-4cbab5fb9f76"
+                alt="TorqueX Moto live racing broadcast and STOMP chat interface" />
+
+              <div class="xray-stage" data-shot="xray" aria-label="TorqueX Moto system architecture X-Ray view">
+                <div class="xray-top">
+                  <span style="color:#4ade80">ARM64 · OPENRESTY TLS</span>
+                </div>
+                <div class="xray-nodes">
+                  <div class="xray-node xray-node--accent">
+                    <span class="xray-node-k">01 / Media Relay</span>
+                    <span class="xray-node-v">DIRECT_HLS &harr; RELAY_HLS</span>
+                    <span class="xray-node-s">MediaMTX + FFmpeg ingest with live backup stream failover.</span>
+                  </div>
+                  <div class="xray-node">
+                    <span class="xray-node-k">02 / WebSocket Bus</span>
+                    <span class="xray-node-v">STOMP + HttpOnly JWT</span>
+                    <span class="xray-node-s">1-on-1 customer support &amp; 2s batched JDBC chat persistence.</span>
+                  </div>
+                  <div class="xray-node">
+                    <span class="xray-node-k">03 / Checkout</span>
+                    <span class="xray-node-v">PayOS VietQR Webhook</span>
+                    <span class="xray-node-s">Signed payment verification driving showroom order fulfillment.</span>
+                  </div>
+                  <div class="xray-node">
+                    <span class="xray-node-k">04 / Core Runtime</span>
+                    <span class="xray-node-v">Java 21 · Spring Boot 3.2</span>
+                    <span class="xray-node-s">SQL Server + Flyway migrations orchestrated via Docker Compose.</span>
+                  </div>
+                </div>
+                <div class="xray-foot">
+                  <span>CI/CD: GITHUB ACTIONS &rarr; ORACLE CLOUD</span>
+                  <span style="color:#ff8a5e">REACT 19 + MUI V7</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="shot-switcher">
+              <div class="shot-tabs" role="tablist" aria-label="TorqueX Moto preview views">
+                <button type="button" class="shot-tab is-active" role="tab" aria-selected="true"
+                  data-shot-btn="showroom">Showroom Hero</button>
+                <button type="button" class="shot-tab" role="tab" aria-selected="false" data-shot-btn="live">Live Racing
+                  &amp; Chat</button>
+                <button type="button" class="shot-tab shot-tab--xray" role="tab" aria-selected="false"
+                  data-shot-btn="xray">System X-Ray</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flagship-body">
+            <div>
+              <div class="proj-kind">Full-Stack E-Commerce · Live Broadcast</div>
+              <h3 class="proj-title">TorqueX Moto</h3>
+              <p class="proj-desc">
+                KTM mono-brand showroom and live racing broadcast platform featuring VietQR PayOS checkout, real-time
+                1-on-1 STOMP customer support, and a Staff control room for live HLS streams.
+              </p>
+            </div>
+
+            <div class="spec-rows">
+              <div class="spec-row">
+                <span class="spec-k">Streaming</span>
+                <span class="spec-v">Dual <code class="inline-code">DIRECT_HLS</code> &amp; MediaMTX + FFmpeg <code
+                    class="inline-code">RELAY_HLS</code> with backup stream failover.</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Real-Time</span>
+                <span class="spec-v">Shared STOMP WebSocket client over <code class="inline-code">HttpOnly</code> JWT
+                  cookies + 2s batched JDBC chat persistence.</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Deploy</span>
+                <span class="spec-v">Docker Compose on Oracle Cloud ARM64 behind OpenResty TLS &amp; GitHub Actions
+                  CI/CD.</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="tag-row" style="margin-bottom:16px">
+                <span class="tag-pill">Java 21</span>
+                <span class="tag-pill">Spring Boot 3.2</span>
+                <span class="tag-pill">React 19</span>
+                <span class="tag-pill">TypeScript</span>
+                <span class="tag-pill">MUI v7</span>
+                <span class="tag-pill">SQL Server · Flyway</span>
+                <span class="tag-pill">MediaMTX</span>
+                <span class="tag-pill">PayOS VietQR</span>
+              </div>
+
+              <div class="card-actions">
+                <a class="link-btn link-btn--primary" href="https://torquex.stup.id.vn" target="_blank"
+                  rel="noopener noreferrer">
+                  <span>Visit Site</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a class="link-btn link-btn--outline" href="https://github.com/tungtpat05/torquex-moto" target="_blank"
+                  rel="noopener noreferrer">
+                  <span>GitHub Source</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Scroll-linked Manifesto Divider -->
+    <section class="section section--tight manifesto-wrap" aria-label="Engineering split statement">
+      <div class="container">
+        <p class="manifesto" id="manifesto">
+          <span class="hl">TorqueX Moto</span> above was engineered end-to-end. Everything in <span class="hl-vibe">Vibe
+            Code</span> below was steered by prompt and <span class="hl">shipped fast from concept
+            to live production.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 02: Vibe Code -->
+    <section class="section" id="vibecode" aria-labelledby="vibe-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow eyebrow--accent">02 / Vibe Code</div>
+            <h2 class="section-title" id="vibe-heading">Web, 3D &amp; Tools</h2>
+          </div>
+
+          <div class="vibe-header-right">
+            <div class="filter-bar" role="group" aria-label="Filter vibe code projects">
+              <button type="button" class="filter-chip is-active" data-filter="all">All (5)</button>
+              <button type="button" class="filter-chip" data-filter="3d">Web &amp; Game 3D</button>
+              <button type="button" class="filter-chip" data-filter="saas">B2B SaaS</button>
+              <button type="button" class="filter-chip" data-filter="extension">Extension</button>
+              <button type="button" class="filter-chip" data-filter="desktop">Desktop App</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vibe-grid">
+          <!-- 1. EventGo Proof -->
+          <article class="vibe-card span-7" data-cat="saas" data-reveal>
+            <div class="vibe-card-top">
+              <span class="vibe-badge">B2B SaaS</span>
+              <span class="vibe-stat-line"><strong>4-Stage</strong> Field Audit &amp; Settlement</span>
+            </div>
+
+            <div class="vibe-visual">
+              <img class="is-contain"
+                src="https://github.com/user-attachments/assets/82d98223-4a8f-45be-b490-2fe4975e426b"
+                alt="EventGo Proof B2B booth acceptance and compliance SaaS interface" loading="lazy" />
+              <div class="vibe-visual-overlay"></div>
+            </div>
+
+            <div class="vibe-card-body">
+              <h3 class="vibe-card-title">EventGo Proof</h3>
+              <p class="vibe-card-desc">
+                B2B SaaS for brand-activation field compliance: mobile-first compressed photo uploads (&lt;600KB),
+                two-way revision approvals, A4 vector PDF &amp; Excel settlement reports, and PayOS VietQR billing.
+              </p>
+              <div class="vibe-card-foot">
+                <div class="tag-row">
+                  <span class="tag-pill">Next.js 16.3</span>
+                  <span class="tag-pill">React 19</span>
+                  <span class="tag-pill">Supabase RLS</span>
+                  <span class="tag-pill">Tailwind v4</span>
+                  <span class="tag-pill">Cloudinary</span>
+                  <span class="tag-pill">PayOS</span>
+                </div>
+                <div class="card-actions">
+                  <a class="link-btn link-btn--primary" href="https://eventgo-proof.stup.id.vn" target="_blank"
+                    rel="noopener noreferrer">
+                    <span>Open App</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <a class="link-btn link-btn--outline" href="https://github.com/tungtpat05/eventgo_proof"
+                    target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Old Trafford 3D Seat UI -->
+          <article class="vibe-card span-5" data-cat="3d" data-reveal>
+            <div class="vibe-card-top">
+              <span class="vibe-badge">Web 3D</span>
+              <span class="vibe-stat-line"><strong>22,160</strong> Instanced Seats</span>
+            </div>
+
+            <div class="vibe-visual">
+              <img id="otImg" src="https://github.com/user-attachments/assets/615eae22-c02b-4b4a-8da3-cb79ba20560d"
+                data-overview="https://github.com/user-attachments/assets/615eae22-c02b-4b4a-8da3-cb79ba20560d"
+                data-seat="https://github.com/user-attachments/assets/1f62b613-cda8-4c0a-8bc3-bf58df622ca8"
+                alt="Old Trafford 3D stadium overview rendered with Cycles lightmaps and Three.js" />
+              <div class="vibe-visual-overlay"></div>
+              <button type="button" class="view-toggle-mini" id="toggleOtView">Switch: Seat View</button>
+            </div>
+
+            <div class="vibe-card-body">
+              <h3 class="vibe-card-title">Old Trafford 3D Seat UI</h3>
+              <p class="vibe-card-desc">
+                Interactive 3D stadium ticket picker built via Blender MCP &amp; Three.js: 46 seating sections, Cycles
+                GPU baked lightmaps on UV1, synced 2D SVG map, and first-person seat angle preview.
+              </p>
+              <div class="vibe-card-foot">
+                <div class="tag-row">
+                  <span class="tag-pill">Three.js 0.161</span>
+                  <span class="tag-pill">Blender 5.3 MCP</span>
+                  <span class="tag-pill">Cycles Lightmaps</span>
+                  <span class="tag-pill">Vite 8.3</span>
+                </div>
+                <div class="card-actions">
+                  <a class="link-btn link-btn--primary" href="https://oldtrafford.vercel.app/" target="_blank"
+                    rel="noopener noreferrer">
+                    <span>Visit Site</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <a class="link-btn link-btn--outline" href="https://github.com/tungtpat05/old-trafford-seat-ui"
+                    target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Supermoto Wheelie 3D -->
+          <article class="vibe-card span-5" data-cat="3d" data-reveal>
+            <div class="vibe-card-top">
+              <span class="vibe-badge">Game 3D</span>
+              <span class="vibe-stat-line"><strong>45°–75°</strong> Balance Physics</span>
+            </div>
+
+            <div class="vibe-visual">
+              <img class="is-contain" src="wheelie-time.webp"
+                alt="Supermoto Wheelie 3D gameplay showing Yamaha YZ 125 wheelie with live pitch angle and speed HUD"
+                loading="lazy" />
+              <div class="vibe-visual-overlay"></div>
+            </div>
+
+            <div class="vibe-card-body">
+              <h3 class="vibe-card-title">Supermoto Wheelie 3D</h3>
+              <p class="vibe-card-desc">
+                Zero-backend 3D motorcycle wheelie simulator with 45°–75° balance dynamics, Two-Bone IK rider
+                kinematics, endless tiled steppe terrain, and procedural Web Audio 2-stroke / 4-stroke synth.
+              </p>
+              <div class="vibe-card-foot">
+                <div class="tag-row">
+                  <span class="tag-pill">React 19</span>
+                  <span class="tag-pill">Three.js r186</span>
+                  <span class="tag-pill">TypeScript</span>
+                  <span class="tag-pill">Two-Bone IK</span>
+                  <span class="tag-pill">Web Audio API</span>
+                </div>
+                <div class="card-actions">
+                  <a class="link-btn link-btn--primary" href="https://wheelietime.stup.id.vn" target="_blank"
+                    rel="noopener noreferrer">
+                    <span>Play Online</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <a class="link-btn link-btn--outline" href="https://github.com/tungtpat05/supermoto_wheelie"
+                    target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. FlappyPilot -->
+          <article class="vibe-card span-7" data-cat="extension" data-reveal>
+            <div class="vibe-card-top">
+              <span class="vibe-badge">Chrome Extension</span>
+              <span class="vibe-stat-line"><strong>0ms</strong> Peak-Jump Solver</span>
+            </div>
+
+            <div class="vibe-visual">
+              <img class="is-contain"
+                src="https://github.com/user-attachments/assets/7410110b-f746-4a49-91ad-d2d002fd6d5f"
+                alt="FlappyPilot HUD overlay running inside flappybird.io" />
+              <div class="vibe-visual-overlay"></div>
+            </div>
+
+            <div class="vibe-card-body">
+              <h3 class="vibe-card-title">FlappyPilot</h3>
+              <p class="vibe-card-desc">
+                Zero-latency autopilot extension injecting into <code class="inline-code">flappybird.io</code> MAIN
+                world to read live <code class="inline-code">birdY</code> / <code class="inline-code">pipes[]</code>
+                telemetry, evaluate peak jump physics, and toggle between Perfect and Humanized modes.
+              </p>
+              <div class="vibe-card-foot">
+                <div class="tag-row">
+                  <span class="tag-pill">JavaScript</span>
+                  <span class="tag-pill">Manifest V3</span>
+                  <span class="tag-pill">MAIN World Hook</span>
+                  <span class="tag-pill">Physics Solver</span>
+                </div>
+                <div class="card-actions">
+                  <a class="link-btn link-btn--primary" href="https://flappybird.io/" target="_blank"
+                    rel="noopener noreferrer">
+                    <span>Target Site</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <a class="link-btn link-btn--outline" href="https://github.com/tungtpat05/FlappyPilot" target="_blank"
+                    rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Mochi Taskbar Mod -->
+          <article class="vibe-card span-12" id="mochiCard" data-cat="desktop" data-reveal>
+            <div class="vibe-card-top">
+              <span class="vibe-badge">Desktop App</span>
+              <span class="vibe-stat-line"><strong>Win32</strong> PE Unpack &amp; Rebuild</span>
+            </div>
+
+            <div class="vibe-visual">
+              <video id="mochiVideo" src="mochi-taskbarmod.mp4" autoplay muted loop playsinline preload="metadata"
+                aria-label="Mochi Taskbar Mod desktop demonstration video"></video>
+              <div class="vibe-visual-overlay"></div>
+              <button type="button" class="view-toggle-mini" id="mochiSoundBtn" aria-pressed="false"
+                aria-label="Toggle video sound">
+                <svg id="mochiSoundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                  <path d="m22 9-6 6" />
+                  <path d="m16 9 6 6" />
+                </svg>
+                <span id="mochiSoundLabel">Sound: Off</span>
+              </button>
+            </div>
+
+            <div class="vibe-card-body">
+              <h3 class="vibe-card-title">Mochi Taskbar Mod</h3>
+              <p class="vibe-card-desc">
+                Modular PyInstaller extraction, static PE analysis report, and rebuild pipeline modifying desktop
+                taskbar UI behavior.
+              </p>
+              <div class="vibe-card-foot">
+                <div class="tag-row">
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">Qt Config</span>
+                  <span class="tag-pill">PE Static Analysis</span>
+                  <span class="tag-pill">Build Pipeline</span>
+                </div>
+                <div class="card-actions">
+                  <a class="link-btn link-btn--primary" href="https://github.com/tungtpat05/Mochi-taskbar-mod"
+                    target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Off Keyboard (Photo Strip) -->
+    <section class="section" id="hobbies" aria-labelledby="hobby-heading" style="padding-top:0">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">03 / Off Keyboard</div>
+            <h2 class="section-title" id="hobby-heading">Two Wheels &amp; A Viewfinder</h2>
+          </div>
+          <p class="section-sub">
+            Away from the IDE: backroad miles on a Yamaha MT-15 and landscape frames along the route.
+          </p>
+        </div>
+
+        <!-- Replace mock src URLs below with your own MT-15 & nature photos anytime (JS auto-loops them) -->
+        <div class="film-stage" id="filmStage" aria-label="Interactive 3D film reel">
+          <div class="film-track" id="filmTrack">
+            <figure class="film-frame">
+              <div class="film-shot">
+                <img src="https://images.unsplash.com/photo-1767273133490-14e3142608d1?auto=format&fit=crop&w=1000&q=80"
+                  alt="Rider cruising along a misty mountain pass road" loading="lazy" />
+              </div>
+              <figcaption class="film-meta">
+                <span class="film-idx">01A · TWO WHEELS</span>
+                <span>MT-15 · MOCK</span>
+              </figcaption>
+              <div class="film-title">Mountain Pass Touring</div>
+            </figure>
+
+            <figure class="film-frame">
+              <div class="film-shot">
+                <img src="https://images.unsplash.com/photo-1462688681110-15bc88b1497c?auto=format&fit=crop&w=1000&q=80"
+                  alt="Sunrise breaking over jagged mountain peaks and river valley in Ha Giang" loading="lazy" />
+              </div>
+              <figcaption class="film-meta">
+                <span class="film-idx">02A · DAWN</span>
+                <span>35MM · MOCK</span>
+              </figcaption>
+              <div class="film-title">Highland Sunrise Overlook</div>
+            </figure>
+
+            <figure class="film-frame">
+              <div class="film-shot">
+                <img src="https://images.unsplash.com/photo-1765871319901-0aaafe3f1a2a?auto=format&fit=crop&w=1000&q=80"
+                  alt="Morning fog drifting across a pine forest mountain ridge" loading="lazy" />
+              </div>
+              <figcaption class="film-meta">
+                <span class="film-idx">03A · MIST</span>
+                <span>50MM · MOCK</span>
+              </figcaption>
+              <div class="film-title">Pine Ridge Morning Fog</div>
+            </figure>
+
+            <figure class="film-frame">
+              <div class="film-shot">
+                <img src="https://images.unsplash.com/photo-1517355428470-46eef64fc502?auto=format&fit=crop&w=1000&q=80"
+                  alt="Warm pink and orange twilight over forested mountain ridges" loading="lazy" />
+              </div>
+              <figcaption class="film-meta">
+                <span class="film-idx">04A · DUSK</span>
+                <span>24MM · MOCK</span>
+              </figcaption>
+              <div class="film-title">Golden Hour Valley</div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="film-bar">
+          <span class="film-hint">Hover to pause · Drag or swipe to scrub</span>
+          <button type="button" class="film-ctrl-btn" id="filmToggleBtn" aria-pressed="false">Reel: Auto</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Nguyen Thanh Tung</p>
+        <p class="footer-note">Rider &amp; Full-stack developer · Java, Spring Boot, React, TypeScript &amp; SQL Server.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Back to Armor ↑</a>
+        <a href="#hobbies">Off Keyboard ↑</a>
+        <a href="https://github.com/tungtpat05" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://torquex.stup.id.vn" target="_blank" rel="noopener noreferrer">TorqueX ↗</a>
+        <a href="https://eventgo-proof.stup.id.vn" target="_blank" rel="noopener noreferrer">EventGo ↗</a>
+        <a href="https://oldtrafford.vercel.app/" target="_blank" rel="noopener noreferrer">Old Trafford 3D ↗</a>
+        <a href="https://wheelietime.stup.id.vn" target="_blank" rel="noopener noreferrer">Wheelie 3D ↗</a>
+      </div>
     </div>
+  </footer>
 
-    <p class="hint"><i></i><span id="hintText">Move your cursor to unmask</span></p>
-    <span class="tag">Tung Rider · Armor Mode</span>
-  </section>
   <div class="cursor" id="cursor"></div>
 
-<script>
-(() => {
-  const BACK_SRC = "human_clean.webp";
-  const hero = document.getElementById("hero");
-  const figure = document.getElementById("figure");
-  const front = document.getElementById("front");
-  const canvas = document.getElementById("reveal");
-  const ctx = canvas.getContext("2d");
-  const cursor = document.getElementById("cursor");
-  const touchMQ = matchMedia("(hover: none), (pointer: coarse)");
-  const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
-  let coarse = false;
-  const syncTouch = () => {
-    coarse = touchMQ.matches;
-    document.getElementById("hintText").textContent = coarse ? "Drag to unmask" : "Move your cursor to unmask";
-  };
-  syncTouch();
-  touchMQ.addEventListener("change", syncTouch);
+  <script>
+    (() => {
+      /* ---------- 1. Hero Unmask Canvas ---------- */
+      const BACK_SRC = "human_clean.webp";
+      const hero = document.getElementById("hero");
+      const figure = document.getElementById("figure");
+      const front = document.getElementById("front");
+      const canvas = document.getElementById("reveal");
+      const ctx = canvas.getContext("2d");
+      const cursor = document.getElementById("cursor");
+      const unmaskToggle = document.getElementById("unmaskToggle");
+      const unmaskLabel = document.getElementById("unmaskLabel");
+      const touchMQ = matchMedia("(hover: none), (pointer: coarse)");
+      const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Offscreen mask where the brush trail is painted
-  const mask = document.createElement("canvas");
-  const mctx = mask.getContext("2d");
-  // Buffer holding the back (human) image clipped to the mask
-  const buf = document.createElement("canvas");
-  const bctx = buf.getContext("2d");
-  const back = new Image();
-  let backReady = false, frontReady = false;
-  back.onload = () => { backReady = true; };
-  back.src = BACK_SRC;
-  const showFront = () => { frontReady = true; canvas.classList.add("ready"); };
-  front.complete && front.naturalWidth ? showFront() : front.addEventListener("load", showFront);
+      let coarse = false;
+      const syncTouch = () => {
+        coarse = touchMQ.matches;
+        document.getElementById("hintText").textContent = coarse ? "Drag to unmask" : "Move your cursor to unmask";
+      };
+      syncTouch();
+      touchMQ.addEventListener("change", syncTouch);
 
-  let W = 0, H = 0, dpr = 1;
-  function resize() {
-    const r = figure.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width; H = r.height;
-    canvas.width = mask.width = buf.width = Math.round(W * dpr);
-    canvas.height = mask.height = buf.height = Math.round(H * dpr);
-  }
-  resize();
-  addEventListener("resize", resize);
+      const mask = document.createElement("canvas");
+      const mctx = mask.getContext("2d");
+      const buf = document.createElement("canvas");
+      const bctx = buf.getContext("2d");
+      const back = new Image();
+      let backReady = false, frontReady = false;
+      back.onload = () => { backReady = true; };
+      back.src = BACK_SRC;
+      const showFront = () => { frontReady = true; canvas.classList.add("ready"); };
+      front.complete && front.naturalWidth ? showFront() : front.addEventListener("load", showFront);
 
-  // Brush trail: each stamp is an organic blob that shrinks and fades
-  const stamps = [];
-  const LIFE = 1100;
-  let last = null;
-  let lastMove = 0;
-
-  function addStamp(x, y, now) {
-    const base = Math.max(W, 260) * (coarse ? 0.15 : 0.12);
-    const lobes = [];
-    const n = 3 + (Math.random() * 3 | 0);
-    for (let i = 0; i < n; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const d = Math.random() * base * 0.45;
-      lobes.push({ dx: Math.cos(a) * d, dy: Math.sin(a) * d, r: base * (0.45 + Math.random() * 0.55) });
-    }
-    stamps.push({ x, y, t: now, lobes });
-  }
-
-  function pointerTo(clientX, clientY, now) {
-    const r = figure.getBoundingClientRect();
-    const x = clientX - r.left, y = clientY - r.top;
-    if (last) {
-      const dist = Math.hypot(x - last.x, y - last.y);
-      const step = Math.max(W, 260) * 0.04;
-      const n = Math.min(40, Math.floor(dist / step));
-      for (let i = 1; i <= n; i++) addStamp(last.x + (x - last.x) * i / n, last.y + (y - last.y) * i / n, now);
-    }
-    addStamp(x, y, now);
-    last = { x, y };
-    lastMove = now;
-  }
-
-  hero.addEventListener("pointermove", e => {
-    pointerTo(e.clientX, e.clientY, performance.now());
-    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-    cursor.classList.add("on");
-  });
-  hero.addEventListener("pointerleave", () => { last = null; cursor.classList.remove("on"); });
-  hero.addEventListener("pointerdown", e => pointerTo(e.clientX, e.clientY, performance.now()));
-
-  // On touch screens with no interaction, wander gently so the human reveal is visible
-  let autoT = 0;
-  function autoWander(now) {
-    if (reduceMQ.matches || now - lastMove < 2500) return;
-    autoT += 0.016;
-    const x = W * (0.5 + Math.sin(autoT * 1.3) * 0.28);
-    const y = H * (0.32 + Math.sin(autoT * 0.9 + 1) * 0.22);
-    if (last && Math.hypot(x - last.x, y - last.y) > W * 0.02) { addStamp(x, y, now); last = { x, y }; }
-    else if (!last) last = { x, y };
-  }
-
-  function frame(now) {
-    if (coarse) autoWander(now);
-    while (stamps.length && now - stamps[0].t > LIFE) stamps.shift();
-
-    mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    mctx.clearRect(0, 0, W, H);
-    mctx.fillStyle = "#000";
-    for (const s of stamps) {
-      const k = 1 - (now - s.t) / LIFE;
-      const scale = k < 0.75 ? k / 0.75 : 1;
-      if (scale <= 0) continue;
-      for (const l of s.lobes) {
-        mctx.beginPath();
-        mctx.arc(s.x + l.dx * scale, s.y + l.dy * scale, l.r * Math.pow(scale, 0.8), 0, Math.PI * 2);
-        mctx.fill();
+      let W = 0, H = 0, dpr = 1;
+      function resize() {
+        const r = figure.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = r.width; H = r.height;
+        canvas.width = mask.width = buf.width = Math.round(W * dpr);
+        canvas.height = mask.height = buf.height = Math.round(H * dpr);
       }
-    }
+      resize();
+      addEventListener("resize", resize);
 
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = "source-over";
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (frontReady) drawCover(ctx, front);
-    if (stamps.length) {
-      // Erase armor layer under the brush so human_clean reveals cleanly
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.drawImage(mask, 0, 0);
-      ctx.globalCompositeOperation = "source-over";
-      if (backReady) {
-        bctx.globalCompositeOperation = "source-over";
-        bctx.clearRect(0, 0, buf.width, buf.height);
-        bctx.drawImage(mask, 0, 0);
-        bctx.globalCompositeOperation = "source-in";
-        drawCover(bctx, back);
-        ctx.drawImage(buf, 0, 0);
+      const stamps = [];
+      const LIFE = 1100;
+      let last = null;
+      let lastMove = 0;
+      let fullUnmask = false;
+      let fullBlend = 0;
+
+      function setFullUnmask(state) {
+        fullUnmask = state;
+        unmaskToggle.classList.toggle("is-unmasked", state);
+        unmaskToggle.setAttribute("aria-pressed", String(state));
+        unmaskLabel.textContent = state ? "Unmasked" : "Armor Mode";
       }
-    }
-    requestAnimationFrame(frame);
-  }
+      unmaskToggle.addEventListener("click", () => setFullUnmask(!fullUnmask));
 
-  // Cover-fit, anchored to the bottom so armor and human layers stay aligned
-  function drawCover(c, img) {
-    const ir = img.naturalWidth / img.naturalHeight, cr = canvas.width / canvas.height;
-    let dw, dh;
-    if (ir > cr) { dh = canvas.height; dw = dh * ir; } else { dw = canvas.width; dh = dw / ir; }
-    c.drawImage(img, (canvas.width - dw) / 2, canvas.height - dh, dw, dh);
-  }
-  requestAnimationFrame(frame);
-})();
-</script>
+      function addStamp(x, y, now) {
+        const base = Math.max(W, 260) * (coarse ? 0.15 : 0.12);
+        const lobes = [];
+        const n = 3 + (Math.random() * 3 | 0);
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const d = Math.random() * base * 0.45;
+          lobes.push({ dx: Math.cos(a) * d, dy: Math.sin(a) * d, r: base * (0.45 + Math.random() * 0.55) });
+        }
+        stamps.push({ x, y, t: now, lobes });
+      }
+
+      function pointerTo(clientX, clientY, now) {
+        const r = figure.getBoundingClientRect();
+        const x = clientX - r.left, y = clientY - r.top;
+        if (last) {
+          const dist = Math.hypot(x - last.x, y - last.y);
+          const step = Math.max(W, 260) * 0.04;
+          const n = Math.min(40, Math.floor(dist / step));
+          for (let i = 1; i <= n; i++) addStamp(last.x + (x - last.x) * i / n, last.y + (y - last.y) * i / n, now);
+        }
+        addStamp(x, y, now);
+        last = { x, y };
+        lastMove = now;
+      }
+
+      hero.addEventListener("pointermove", e => {
+        const overInteractive = Boolean(e.target.closest("a, button"));
+        hero.classList.toggle("is-over-ui", overInteractive);
+        if (overInteractive) {
+          cursor.classList.remove("on");
+          last = null;
+          return;
+        }
+        pointerTo(e.clientX, e.clientY, performance.now());
+        cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        cursor.classList.add("on");
+      });
+      hero.addEventListener("pointerleave", () => {
+        last = null;
+        cursor.classList.remove("on");
+        hero.classList.remove("is-over-ui");
+      });
+      hero.addEventListener("pointerdown", e => {
+        if (!e.target.closest("a, button")) pointerTo(e.clientX, e.clientY, performance.now());
+      });
+
+      let autoT = 0;
+      function autoWander(now) {
+        if (reduceMQ.matches || fullUnmask || now - lastMove < 2500) return;
+        autoT += 0.016;
+        const x = W * (0.5 + Math.sin(autoT * 1.3) * 0.28);
+        const y = H * (0.32 + Math.sin(autoT * 0.9 + 1) * 0.22);
+        if (last && Math.hypot(x - last.x, y - last.y) > W * 0.02) { addStamp(x, y, now); last = { x, y }; }
+        else if (!last) last = { x, y };
+      }
+
+      function drawCover(c, img) {
+        const ir = img.naturalWidth / img.naturalHeight, cr = canvas.width / canvas.height;
+        let dw, dh;
+        if (ir > cr) { dh = canvas.height; dw = dh * ir; } else { dw = canvas.width; dh = dw / ir; }
+        c.drawImage(img, (canvas.width - dw) / 2, canvas.height - dh, dw, dh);
+      }
+
+      let heroVisible = true;
+      let rafId = 0;
+
+      function frame(now) {
+        if (!heroVisible) { rafId = 0; return; }
+        if (coarse) autoWander(now);
+        while (stamps.length && now - stamps[0].t > LIFE) stamps.shift();
+
+        const targetBlend = fullUnmask ? 1 : 0;
+        fullBlend += (targetBlend - fullBlend) * 0.12;
+        if (Math.abs(targetBlend - fullBlend) < 0.002) fullBlend = targetBlend;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (frontReady && fullBlend < 0.998) {
+          ctx.globalAlpha = 1 - fullBlend;
+          drawCover(ctx, front);
+        }
+
+        if (fullBlend > 0.002 && backReady) {
+          ctx.globalAlpha = fullBlend;
+          drawCover(ctx, back);
+        }
+        ctx.globalAlpha = 1;
+
+        if (stamps.length && fullBlend < 0.995) {
+          mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          mctx.clearRect(0, 0, W, H);
+          mctx.fillStyle = "#000";
+          for (const s of stamps) {
+            const k = 1 - (now - s.t) / LIFE;
+            const scale = k < 0.75 ? k / 0.75 : 1;
+            if (scale <= 0) continue;
+            for (const l of s.lobes) {
+              mctx.beginPath();
+              mctx.arc(s.x + l.dx * scale, s.y + l.dy * scale, l.r * Math.pow(scale, 0.8), 0, Math.PI * 2);
+              mctx.fill();
+            }
+          }
+
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.drawImage(mask, 0, 0);
+          ctx.globalCompositeOperation = "source-over";
+          if (backReady) {
+            bctx.globalCompositeOperation = "source-over";
+            bctx.clearRect(0, 0, buf.width, buf.height);
+            bctx.drawImage(mask, 0, 0);
+            bctx.globalCompositeOperation = "source-in";
+            drawCover(bctx, back);
+            ctx.drawImage(buf, 0, 0);
+          }
+        }
+
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+
+      if ("IntersectionObserver" in window) {
+        const heroObserver = new IntersectionObserver((entries) => {
+          heroVisible = entries[0].isIntersecting;
+          if (heroVisible && !rafId) rafId = requestAnimationFrame(frame);
+          if (!heroVisible) cursor.classList.remove("on");
+        }, { threshold: 0.02 });
+        heroObserver.observe(hero);
+      }
+
+      /* ---------- 2. Navbar Scroll State & Live Hanoi Clock ---------- */
+      const topbar = document.getElementById("topbar");
+      const syncNav = () => topbar.classList.toggle("is-scrolled", window.scrollY > 40);
+      syncNav();
+      addEventListener("scroll", syncNav, { passive: true });
+
+      const clock = document.getElementById("clock");
+      const updateClock = () => {
+        try {
+          const t = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).format(new Date());
+          clock.textContent = `${t} · Hanoi`;
+        } catch {
+          clock.textContent = "Hanoi · GMT+7";
+        }
+      };
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      /* ---------- 3. Viewport Reveal ---------- */
+      const reduce = reduceMQ.matches;
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-in"));
+      }
+
+      /* ---------- 4. Scroll-linked Manifesto Reveal ---------- */
+      const manifesto = document.getElementById("manifesto");
+      if (manifesto) {
+        const wrapWords = (node) => {
+          [...node.childNodes].forEach((n) => {
+            if (n.nodeType === Node.ELEMENT_NODE) return wrapWords(n);
+            if (n.nodeType !== Node.TEXT_NODE) return;
+            const parts = n.textContent.split(/(\s+)/);
+            const frag = document.createDocumentFragment();
+            parts.forEach((p) => {
+              if (!p) return;
+              if (/^\s+$/.test(p)) frag.append(p);
+              else {
+                const s = document.createElement("span");
+                s.className = "sp";
+                s.textContent = p;
+                frag.append(s);
+              }
+            });
+            n.replaceWith(frag);
+          });
+        };
+        wrapWords(manifesto);
+        const spans = [...manifesto.querySelectorAll(".sp")];
+        const total = spans.length;
+        let ticking = false;
+        const paintManifesto = () => {
+          ticking = false;
+          if (reduce) { spans.forEach((s) => { s.style.opacity = "1"; }); return; }
+          const r = manifesto.getBoundingClientRect();
+          const vh = innerHeight;
+          const progress = Math.min(1, Math.max(0, (0.82 * vh - r.top) / (0.58 * vh + r.height)));
+          spans.forEach((s, i) => {
+            const a = i / total - 0.1;
+            const b = i / total + 0.05;
+            const t = Math.min(1, Math.max(0, (progress - a) / (b - a)));
+            s.style.opacity = (0.2 + 0.8 * t).toFixed(3);
+          });
+        };
+        addEventListener("scroll", () => {
+          if (!ticking) { ticking = true; requestAnimationFrame(paintManifesto); }
+        }, { passive: true });
+        addEventListener("resize", paintManifesto);
+        paintManifesto();
+      }
+
+      /* ---------- 5. TorqueX Moto Switcher (+ System X-Ray) ---------- */
+      const shotStage = document.getElementById("shotStage");
+      const shotBtns = document.querySelectorAll("[data-shot-btn]");
+      const shots = document.querySelectorAll("[data-shot]");
+      shotBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.shotBtn;
+          shotBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          shots.forEach((el) => el.classList.toggle("is-active", el.dataset.shot === target));
+          shotStage.classList.toggle("is-xray-open", target === "xray");
+        });
+      });
+
+      /* ---------- 6. Old Trafford View Toggle ---------- */
+      const otImg = document.getElementById("otImg");
+      const otBtn = document.getElementById("toggleOtView");
+      if (otImg && otBtn) {
+        let seatMode = false;
+        otBtn.addEventListener("click", () => {
+          seatMode = !seatMode;
+          otImg.src = seatMode ? otImg.dataset.seat : otImg.dataset.overview;
+          otBtn.textContent = seatMode ? "Switch: Stadium View" : "Switch: Seat View";
+        });
+      }
+
+      /* ---------- 7. Vibe Code Category Filter ---------- */
+      const filterBtns = document.querySelectorAll("[data-filter]");
+      const vibeGrid = document.querySelector(".vibe-grid");
+      const vibeCards = document.querySelectorAll(".vibe-card");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          let visibleCount = 0;
+          vibeCards.forEach((card) => {
+            const match = cat === "all" || card.dataset.cat === cat;
+            card.classList.toggle("is-hidden", !match);
+            card.classList.remove("is-solo");
+            if (match) visibleCount++;
+          });
+          vibeGrid.classList.toggle("is-filtered", cat !== "all");
+          if (cat !== "all" && visibleCount === 1) {
+            vibeCards.forEach((c) => { if (!c.classList.contains("is-hidden")) c.classList.add("is-solo"); });
+          }
+          if (typeof syncMochiPlayback === "function") syncMochiPlayback();
+        });
+      });
+
+      /* ---------- 8. Mobile Drawer ---------- */
+      const drawer = document.getElementById("drawer");
+      const openDrawer = document.getElementById("openDrawer");
+      const closeDrawer = document.getElementById("closeDrawer");
+      const setDrawer = (open, restoreFocus = true) => {
+        if (!open && restoreFocus && drawer.contains(document.activeElement)) {
+          openDrawer?.focus();
+        }
+        drawer.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", String(!open));
+        openDrawer?.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+        if (open) setTimeout(() => closeDrawer?.focus(), 20);
+      };
+      openDrawer?.addEventListener("click", () => setDrawer(true));
+      closeDrawer?.addEventListener("click", () => setDrawer(false));
+      drawer?.querySelectorAll("[data-drawer-link]").forEach((a) => a.addEventListener("click", () => setDrawer(false, false)));
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer?.classList.contains("is-open")) setDrawer(false);
+      });
+
+      /* ---------- 9. Mochi Video Audio & Visibility Control ---------- */
+      const mochiCard = document.getElementById("mochiCard");
+      const mochiVideo = document.getElementById("mochiVideo");
+      const mochiSoundBtn = document.getElementById("mochiSoundBtn");
+      const mochiSoundIcon = document.getElementById("mochiSoundIcon");
+      const mochiSoundLabel = document.getElementById("mochiSoundLabel");
+      let mochiInView = true;
+
+      function syncMochiPlayback() {
+        if (!mochiVideo || !mochiCard) return;
+        const hidden = mochiCard.classList.contains("is-hidden");
+        if (!hidden && mochiInView) {
+          mochiVideo.play().catch(() => { });
+        } else {
+          mochiVideo.pause();
+        }
+      }
+
+      if (mochiVideo && mochiSoundBtn && mochiSoundIcon && mochiSoundLabel) {
+        mochiVideo.muted = true;
+        const ICON_MUTED = '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>';
+        const ICON_UNMUTED = '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+
+        mochiSoundBtn.addEventListener("click", () => {
+          const nextMuted = !mochiVideo.muted;
+          mochiVideo.muted = nextMuted;
+          const soundOn = !nextMuted;
+          mochiSoundBtn.setAttribute("aria-pressed", String(soundOn));
+          mochiSoundLabel.textContent = soundOn ? "Sound: On" : "Sound: Off";
+          mochiSoundIcon.innerHTML = soundOn ? ICON_UNMUTED : ICON_MUTED;
+          if (soundOn && mochiVideo.paused) {
+            mochiVideo.play().catch(() => { });
+          }
+        });
+
+        if ("IntersectionObserver" in window) {
+          const mochiObserver = new IntersectionObserver((entries) => {
+            mochiInView = entries[0].isIntersecting;
+            syncMochiPlayback();
+          }, { threshold: 0.12 });
+          mochiObserver.observe(mochiCard);
+        }
+      }
+      /* ---------- 10. 3D Coverflow Film Strip ---------- */
+      const filmStage = document.getElementById("filmStage");
+      const filmTrack = document.getElementById("filmTrack");
+      const filmToggleBtn = document.getElementById("filmToggleBtn");
+      if (filmStage && filmTrack) {
+        const originals = [...filmTrack.children];
+        originals.forEach((node) => {
+          const clone = node.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          filmTrack.append(clone);
+        });
+        const frames = [...filmTrack.children];
+
+        let stageW = 0, cardW = 0, stride = 0, totalW = 0;
+        function measureFilm() {
+          stageW = filmStage.clientWidth || 1000;
+          cardW = frames[0]?.offsetWidth || 320;
+          stride = cardW + Math.max(18, cardW * 0.09);
+          totalW = frames.length * stride;
+        }
+        measureFilm();
+        addEventListener("resize", () => {
+          measureFilm();
+          layoutFilm();
+        });
+
+        let filmPos = 0;
+        let filmVel = 0;
+        let filmAuto = !reduce;
+        let filmHovered = false;
+        let filmVisible = false;
+        let filmRaf = 0;
+        let lastTs = 0;
+        let dragAxis = null;
+        let dragStart = null;
+
+        if (filmToggleBtn) {
+          const syncToggleUI = () => {
+            filmToggleBtn.textContent = filmAuto ? "Reel: Auto" : "Reel: Paused";
+            filmToggleBtn.setAttribute("aria-pressed", String(!filmAuto));
+          };
+          syncToggleUI();
+          filmToggleBtn.addEventListener("click", () => {
+            filmAuto = !filmAuto;
+            syncToggleUI();
+            if (filmVisible && !filmRaf) filmRaf = requestAnimationFrame(tickFilm);
+          });
+        }
+
+        function layoutFilm() {
+          if (!totalW) return;
+          const halfSpan = stageW * 0.48;
+          for (let i = 0; i < frames.length; i++) {
+            let dx = ((i * stride - filmPos) % totalW + totalW) % totalW;
+            if (dx > totalW / 2) dx -= totalW;
+
+            const norm = dx / halfSpan;
+            const absN = Math.abs(norm);
+            const clamped = Math.min(1.35, absN);
+            const tx = dx * (1 - 0.08 * Math.min(1, absN));
+            const tz = 48 - Math.pow(clamped, 1.38) * 145;
+            const ry = Math.max(-36, Math.min(36, -norm * 25));
+            const sc = 1.02 - Math.min(1, absN) * 0.13;
+            const op = Math.max(0.24, 1 - Math.max(0, absN - 0.55) * 0.72);
+
+            const el = frames[i];
+            el.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), -50%, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+            el.style.opacity = op.toFixed(3);
+            el.style.zIndex = String(Math.round(100 - absN * 35));
+            el.classList.toggle("is-center", absN < 0.28);
+          }
+        }
+        layoutFilm();
+
+        function tickFilm(ts) {
+          if (!filmVisible) { filmRaf = 0; lastTs = 0; return; }
+          const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+          lastTs = ts;
+
+          if (dragAxis !== "x") {
+            const targetVel = (filmAuto && !filmHovered) ? 38 : 0;
+            filmVel += (targetVel - filmVel) * Math.min(1, dt * 6);
+            filmPos += filmVel * dt;
+          }
+          layoutFilm();
+
+          const moving = dragAxis === "x" || (filmAuto && !filmHovered) || Math.abs(filmVel) > 0.4;
+          if (moving) {
+            filmRaf = requestAnimationFrame(tickFilm);
+          } else {
+            filmRaf = 0;
+            lastTs = 0;
+          }
+        }
+
+        filmStage.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "mouse") filmHovered = true;
+        });
+        filmStage.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "mouse") {
+            filmHovered = false;
+            if (filmVisible && !filmRaf) filmRaf = requestAnimationFrame(tickFilm);
+          }
+        });
+
+        filmStage.addEventListener("pointerdown", (e) => {
+          dragStart = { x: e.clientX, y: e.clientY, lastX: e.clientX, t: performance.now(), id: e.pointerId };
+          dragAxis = null;
+        });
+
+        addEventListener("pointermove", (e) => {
+          if (!dragStart || e.pointerId !== dragStart.id) return;
+          const dx = e.clientX - dragStart.x;
+          const dy = e.clientY - dragStart.y;
+          if (!dragAxis) {
+            if (Math.hypot(dx, dy) < 6) return;
+            dragAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+            if (dragAxis === "y") { dragStart = null; return; }
+            filmStage.classList.add("is-dragging");
+            if (filmVisible && !filmRaf) filmRaf = requestAnimationFrame(tickFilm);
+          }
+          const stepX = e.clientX - dragStart.lastX;
+          const now = performance.now();
+          const dt = Math.max(0.008, (now - dragStart.t) / 1000);
+          filmPos -= stepX;
+          filmVel = Math.max(-700, Math.min(700, -stepX / dt));
+          dragStart.lastX = e.clientX;
+          dragStart.t = now;
+        });
+
+        const endDrag = (e) => {
+          if (!dragStart || e.pointerId !== dragStart.id) return;
+          dragStart = null;
+          dragAxis = null;
+          filmStage.classList.remove("is-dragging");
+          if (filmVisible && !filmRaf) filmRaf = requestAnimationFrame(tickFilm);
+        };
+        addEventListener("pointerup", endDrag);
+        addEventListener("pointercancel", endDrag);
+
+        if ("IntersectionObserver" in window) {
+          const filmObserver = new IntersectionObserver((entries) => {
+            filmVisible = entries[0].isIntersecting;
+            if (filmVisible && !filmRaf) filmRaf = requestAnimationFrame(tickFilm);
+          }, { threshold: 0.05 });
+          filmObserver.observe(filmStage);
+        } else {
+          filmVisible = true;
+          filmRaf = requestAnimationFrame(tickFilm);
+        }
+      }
+    })();
+  </script>
 </body>
+
 </html>
